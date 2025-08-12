@@ -87,6 +87,12 @@
     <Compile Update="DiffToolForm.Designer.cs">
       <DependentUpon>DiffToolForm.cs</DependentUpon>
     </Compile>
+    <Compile Update="BackportToolForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="BackportToolForm.Designer.cs">
+      <DependentUpon>BackportToolForm.cs</DependentUpon>
+    </Compile>
     <Compile Update="MapStructTypeOverrideForm.cs">
       <SubType>Form</SubType>
     </Compile>
@@ -105,6 +111,19 @@
     <Compile Update="TextPrompt.Designer.cs">
       <DependentUpon>TextPrompt.cs</DependentUpon>
     </Compile>
+    <Compile Update="CollisionCopierForm.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CollisionCopierForm.Designer.cs">
+      <DependentUpon>CollisionCopierForm.cs</DependentUpon>
+    </Compile>
+    <!-- Do not explicitly include .cs files that are already implicitly included by SDK -->
+    <Compile Update="CollisionApplyConfirmation.cs">
+      <SubType>Form</SubType>
+    </Compile>
+    <Compile Update="CollisionApplyConfirmation.Designer.cs">
+      <DependentUpon>CollisionApplyConfirmation.cs</DependentUpon>
+    </Compile>
     <EmbeddedResource Update="FindForm.resx">
       <DependentUpon>FindForm.cs</DependentUpon>
     </EmbeddedResource>
@@ -117,6 +136,9 @@
     </EmbeddedResource>
     <EmbeddedResource Update="DiffToolForm.resx">
       <DependentUpon>DiffToolForm.cs</DependentUpon>
+    </EmbeddedResource>
+    <EmbeddedResource Update="BackportToolForm.resx">
+      <DependentUpon>BackportToolForm.cs</DependentUpon>
     </EmbeddedResource>
     <EmbeddedResource Update="MapStructTypeOverrideForm.resx">
       <DependentUpon>MapStructTypeOverrideForm.cs</DependentUpon>
@@ -137,6 +159,7 @@
     <EmbeddedResource Update="TextPrompt.resx">
       <DependentUpon>TextPrompt.cs</DependentUpon>
     </EmbeddedResource>
+    <!-- Rely on SDK implicit resource inclusion; designer linkage is optional on SDK-style -->
   </ItemGroup>
   <ItemGroup>
     <None Include="Resources\icon.ico" />

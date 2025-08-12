@@ -55,6 +55,7 @@ namespace UAssetGUI
             patchusmapWithsavVersionInfoToolStripMenuItem = new ToolStripMenuItem();
             listValidPropertiesToolStripMenuItem = new ToolStripMenuItem();
             diffToolToolStripMenuItem = new ToolStripMenuItem();
+            backportToolToolStripMenuItem = new ToolStripMenuItem();
             helpToolStripMenuItem = new ToolStripMenuItem();
             configDirToolStripMenuItem = new ToolStripMenuItem();
             issuesToolStripMenuItem = new ToolStripMenuItem();
@@ -223,7 +224,7 @@ namespace UAssetGUI
             // 
             // utilsToolStripMenuItem
             // 
-            utilsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { importMappingsToolStripMenuItem, patchusmapWithsavVersionInfoToolStripMenuItem, listValidPropertiesToolStripMenuItem, diffToolToolStripMenuItem });
+            utilsToolStripMenuItem.DropDownItems.AddRange(new ToolStripItem[] { importMappingsToolStripMenuItem, patchusmapWithsavVersionInfoToolStripMenuItem, listValidPropertiesToolStripMenuItem, diffToolToolStripMenuItem, backportToolToolStripMenuItem });
             utilsToolStripMenuItem.Name = "utilsToolStripMenuItem";
             utilsToolStripMenuItem.Size = new System.Drawing.Size(42, 20);
             utilsToolStripMenuItem.Text = "Utils";
@@ -255,6 +256,21 @@ namespace UAssetGUI
             diffToolToolStripMenuItem.Size = new System.Drawing.Size(269, 22);
             diffToolToolStripMenuItem.Text = "Open Diff Tool...";
             diffToolToolStripMenuItem.Click += diffToolToolStripMenuItem_Click;
+            // 
+            // backportToolToolStripMenuItem
+            // 
+            backportToolToolStripMenuItem.Name = "backportToolToolStripMenuItem";
+            backportToolToolStripMenuItem.Size = new System.Drawing.Size(269, 22);
+            backportToolToolStripMenuItem.Text = "Open Backport Tool...";
+            backportToolToolStripMenuItem.Click += backportToolToolStripMenuItem_Click;
+
+            // collisionCopierToolStripMenuItem (injected)
+            var collisionCopierToolStripMenuItem = new ToolStripMenuItem();
+            collisionCopierToolStripMenuItem.Name = "collisionCopierToolStripMenuItem";
+            collisionCopierToolStripMenuItem.Size = new System.Drawing.Size(269, 22);
+            collisionCopierToolStripMenuItem.Text = "Open Collision Copier...";
+            collisionCopierToolStripMenuItem.Click += (s, e) => { var f = new CollisionCopierForm(); f.SetParsing(ParsingVersion, ParsingMappings); f.Show(this); };
+            utilsToolStripMenuItem.DropDownItems.Add(collisionCopierToolStripMenuItem);
             // 
             // helpToolStripMenuItem
             // 
@@ -514,6 +530,7 @@ namespace UAssetGUI
         private ToolStripMenuItem importMappingsToolStripMenuItem;
         private ToolStripMenuItem openContainersToolStripMenuItem;
         private ToolStripMenuItem diffToolToolStripMenuItem;
+        private ToolStripMenuItem backportToolToolStripMenuItem;
     }
 }
 

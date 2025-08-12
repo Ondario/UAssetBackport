@@ -227,6 +227,21 @@ namespace UAssetGUI
             }
         }
 
+        private void backportToolToolStripMenuItem_Click(object sender, EventArgs e)
+        {
+            try
+            {
+                var backport = new BackportToolForm();
+                backport.SetParsing(ParsingVersion, ParsingMappings);
+                backport.StartPosition = FormStartPosition.CenterParent;
+                backport.Show(this);
+            }
+            catch (Exception ex)
+            {
+                MessageBox.Show("Failed to open Backport Tool: " + ex.Message, "UAssetGUI");
+            }
+        }
+
         private static Dictionary<ToolStripItem, bool> isDropDownOpened = new Dictionary<ToolStripItem, bool>();
         public static bool IsDropDownOpened(ToolStripItem item)
         {
